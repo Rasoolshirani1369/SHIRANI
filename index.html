@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SHIRANI | مدیریت مالی</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10151d;color:#fff;font-family:Tahoma,Arial;padding:18px}
+header{text-align:center;padding:20px}
+h1{color:#42d392;font-size:30px}
+.card{background:#1c2633;border-radius:15px;padding:18px;margin:14px 0}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.number{font-size:20px;color:#42d392;margin-top:12px}
+input,select,button{width:100%;padding:13px;margin:7px 0;border-radius:9px;border:1px solid #465365;background:#101923;color:white;font-size:15px}
+button{background:#16875c;border:0;font-weight:bold}
+.delete{background:#a83242;padding:7px;width:auto}
+label{color:#b9c5d2;font-size:13px}
+li{list-style:none;background:#273444;padding:12px;margin:8px 0;border-radius:9px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+</style>
+</head>
+<body>
+<header>
+<h1>SHIRANI</h1>
+مدیریت هوشمند مالی
+</header>
+
+<div class="card">
+<label>واحد پول</label>
+<select id="currency" onchange="render()">
+<option value="تومان">تومان</option>
+<option value="ریال">ریال</option>
+</select>
+</div>
+
+<div class="stats">
+<div class="card">مجموع درآمد<div class="number" id="income">۰</div></div>
+<div class="card">مجموع هزینه<div class="number" id="expense">۰</div></div>
+</div>
+
+<div class="card">
+موجودی نهایی
+<div class="number" id="balance">۰</div>
+</div>
+
+<div class="card">
+<h3>ثبت تراکنش جدید</h3>
+<label>عنوان</label>
+<input id="description" placeholder="مثلاً خرید یا حقوق">
+<label>مبلغ</label>
+<input id="amount" type="number" min="1" placeholder="مبلغ را وارد کنید">
+<label>نوع تراکنش</label>
+<select id="type">
+<option value="income">درآمد</option>
+<option value="expense">هزینه</option>
+</select>
+<button onclick="addTransaction()">ثبت تراکنش</button>
+</div>
+
+<div class="card">
+<h3>تاریخچه تراکنش‌ها</h3>
+<ul id="history"></ul>
+</div>
+
+<script>
+let transactions=JSON.parse(localStorage.getItem('shiranii')||'[]');
+
+function format(n){
+return new Intl.NumberFormat('fa-IR').format(n);
+}
+function save(){
+localStorage.setItem('shiranii',JSON.stringify(transactions));
+render();
+}
+function addTransaction(){
+let description=document.getElementById('description').value.trim();
+let amount=Number(document.getElementById('amount').value);
+let type=document.getElementById('type').value;
+if(!description||!Number.isFinite(amount)||amount<=0){
+alert('عنوان و مبلغ معتبر وارد کنید');
+return;
+}
+transactions.unshift({
+id:Date.now(),
+description,amount,type,
+date:new Date().toLocaleDateString('fa-IR')
+});
+document.getElementById('description').value='';
+document.getElementById('amount').value='';
+save();
+}
+function removeTransaction(id){
+if(confirm('این تراکنش حذف شود؟')){
+transactions=transactions.filter(t=>t.id!==id);
+save();
+}
+}
+function render(){
+let income=transactions.filter(t=>t.type==='income').reduce((s,t)=>s+t.amount,0);
+let expense=transactions.filter(t=>t.type==='expense').reduce((s,t)=>s+t.amount,0);
+let unit=document.getElementById('currency').value;
+document.getElementById('income').textContent=format(income)+' '+unit;
+document.getElementById('expense').textContent=format(expense)+' '+unit;
+document.getElementById('balance').textContent=format(income-expense)+' '+unit;
+document.getElementById('history').innerHTML='';
+transactions.forEach(t=>{
+let li=document.createElement('li');
+let info=document.createElement('span');
+info.textContent=t.description+' | '+t.date+' | '+format(t.amount)+' '+unit;
+let del=document.createElement('button');
+del.className='delete';
+del.textContent='حذف';
+del.onclick=()=>removeTransaction(t.id);
+li.append(info,del);
+document.getElementById('history').appendChild(li);
+});
+}
+render();
+</script>
+</body>
+</html>
