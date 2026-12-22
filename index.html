@@ -1,122 +1,44 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10151d"><meta name="description" content="SHIRANI - مدیریت مالی شخصی">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg" type="image/svg+xml">
 <title>SHIRANI | مدیریت مالی</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#10151d;color:#fff;font-family:Tahoma,Arial;padding:18px}
-header{text-align:center;padding:20px}
-h1{color:#42d392;font-size:30px}
-.card{background:#1c2633;border-radius:15px;padding:18px;margin:14px 0}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.number{font-size:20px;color:#42d392;margin-top:12px}
-input,select,button{width:100%;padding:13px;margin:7px 0;border-radius:9px;border:1px solid #465365;background:#101923;color:white;font-size:15px}
-button{background:#16875c;border:0;font-weight:bold}
-.delete{background:#a83242;padding:7px;width:auto}
-label{color:#b9c5d2;font-size:13px}
-li{list-style:none;background:#273444;padding:12px;margin:8px 0;border-radius:9px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+:root{--bg:#10151d;--panel:#1c2633;--panel2:#273444;--text:#f4f6fb;--muted:#aeb8c7;--green:#42d392;--red:#ff7474;--line:#344253}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;font-size:15px;line-height:1.7}header{padding:22px 18px 14px;text-align:center;background:linear-gradient(140deg,#172434,#10151d);border-bottom:1px solid var(--line)}header h1{margin:0;color:var(--green);font-size:29px;letter-spacing:2px}header p{margin:2px 0;color:var(--muted)}main{max-width:760px;margin:auto;padding:14px}.toolbar{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:12px}.tabs{display:flex;gap:7px;overflow:auto;padding:3px 0 10px}.tab,button{border:0;border-radius:11px;padding:10px 14px;background:var(--panel2);color:var(--text);font:inherit;cursor:pointer}.tab.active,button.primary{background:var(--green);color:#082116;font-weight:bold}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;margin:12px 0}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{background:var(--panel2);border-radius:12px;padding:12px}.stat small{color:var(--muted);display:block}.stat strong{font-size:18px;overflow-wrap:anywhere}.green{color:var(--green)}.red{color:var(--red)}h2{font-size:18px;margin:0 0 12px}label{display:block;color:var(--muted);font-size:13px;margin:8px 0 4px}input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#111a25;color:var(--text);font:inherit;min-width:0}form .grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.wide{grid-column:1/-1}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.actions button{flex:1}.item{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.item small{display:block;color:var(--muted)}.empty{color:var(--muted);text-align:center;padding:18px}.danger{background:#71343b}.muted{color:var(--muted)}.hidden{display:none!important}.hint{font-size:12px;color:var(--muted)}footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}button:focus,input:focus,select:focus{outline:2px solid #42d392;outline-offset:1px}@media(min-width:600px){.stats{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
-<header>
-<h1>SHIRANI</h1>
-مدیریت هوشمند مالی
-</header>
-
-<div class="card">
-<label>واحد پول</label>
-<select id="currency" onchange="render()">
-<option value="تومان">تومان</option>
-<option value="ریال">ریال</option>
-</select>
-</div>
-
-<div class="stats">
-<div class="card">مجموع درآمد<div class="number" id="income">۰</div></div>
-<div class="card">مجموع هزینه<div class="number" id="expense">۰</div></div>
-</div>
-
-<div class="card">
-موجودی نهایی
-<div class="number" id="balance">۰</div>
-</div>
-
-<div class="card">
-<h3>ثبت تراکنش جدید</h3>
-<label>عنوان</label>
-<input id="description" placeholder="مثلاً خرید یا حقوق">
-<label>مبلغ</label>
-<input id="amount" type="number" min="1" placeholder="مبلغ را وارد کنید">
-<label>نوع تراکنش</label>
-<select id="type">
-<option value="income">درآمد</option>
-<option value="expense">هزینه</option>
-</select>
-<button onclick="addTransaction()">ثبت تراکنش</button>
-</div>
-
-<div class="card">
-<h3>تاریخچه تراکنش‌ها</h3>
-<ul id="history"></ul>
-</div>
-
+<header><h1>SHIRANI</h1><p>مدیریت مالی شخصی</p></header>
+<main>
+<div class="toolbar"><strong>دفتر مالی من</strong><button id="installBtn" class="primary hidden">نصب برنامه</button></div>
+<div class="tabs"><button class="tab active" data-tab="home">داشبورد</button><button class="tab" data-tab="add">ثبت تراکنش</button><button class="tab" data-tab="debts">بدهی و طلب</button><button class="tab" data-tab="reports">گزارش‌ها</button><button class="tab" data-tab="settings">تنظیمات</button></div>
+<section id="home" class="page">
+<div class="stats"><div class="stat"><small>موجودی خالص</small><strong id="balance">۰</strong></div><div class="stat"><small>مجموع درآمد</small><strong class="green" id="income">۰</strong></div><div class="stat"><small>مجموع هزینه</small><strong class="red" id="expense">۰</strong></div><div class="stat"><small>تعداد تراکنش</small><strong id="count">۰</strong></div></div>
+<div class="card"><h2>آخرین تراکنش‌ها</h2><div id="recent"></div></div>
+</section>
+<section id="add" class="page hidden"><div class="card"><h2>ثبت درآمد یا هزینه</h2><form id="txForm"><div class="grid"><div><label>نوع</label><select id="txType"><option value="income">درآمد</option><option value="expense">هزینه</option></select></div><div><label>مبلغ</label><input id="txAmount" type="number" min="1" step="1" required placeholder="مثلاً ۵۰۰۰۰۰"></div><div><label>عنوان</label><input id="txTitle" required maxlength="70" placeholder="مثلاً خرید روزانه"></div><div><label>تاریخ</label><input id="txDate" type="date" required></div><div class="wide"><label>توضیحات (اختیاری)</label><input id="txNote" maxlength="160" placeholder="توضیحات"></div></div><div class="actions"><button class="primary" type="submit">ذخیره تراکنش</button></div></form></div></section>
+<section id="debts" class="page hidden"><div class="card"><h2>ثبت بدهی یا طلب</h2><form id="debtForm"><div class="grid"><div><label>نوع</label><select id="debtType"><option value="owed">من بدهکارم</option><option value="receivable">از دیگران طلب دارم</option></select></div><div><label>مبلغ</label><input id="debtAmount" type="number" min="1" required></div><div><label>نام شخص</label><input id="debtPerson" required maxlength="60"></div><div><label>سررسید (اختیاری)</label><input id="debtDue" type="date"></div><div class="wide"><label>توضیحات</label><input id="debtNote" maxlength="150"></div></div><div class="actions"><button class="primary" type="submit">ثبت مورد</button></div></form></div><div class="card"><h2>فهرست بدهی و طلب</h2><div id="debtList"></div></div></section>
+<section id="reports" class="page hidden"><div class="card"><h2>گزارش ماه جاری</h2><div class="stats"><div class="stat"><small>درآمد ماه</small><strong class="green" id="monthIncome">۰</strong></div><div class="stat"><small>هزینه ماه</small><strong class="red" id="monthExpense">۰</strong></div></div><p id="monthSummary" class="muted"></p></div><div class="card"><h2>همه تراکنش‌ها</h2><div id="allTx"></div></div></section>
+<section id="settings" class="page hidden"><div class="card"><h2>تنظیمات برنامه</h2><label>واحد پول اصلی</label><select id="currency"><option value="toman">تومان</option><option value="rial">ریال</option></select><p class="hint">تغییر واحد فقط نحوه نمایش اعداد را عوض می‌کند؛ مبلغ‌های ذخیره‌شده تبدیل نمی‌شوند.</p><hr style="border-color:var(--line)"><h2>پشتیبان‌گیری</h2><p class="hint">برای نگهداری امن اطلاعات، هر چند وقت یک‌بار نسخه پشتیبان بگیر.</p><div class="actions"><button id="exportBtn" class="primary" type="button">دریافت نسخه پشتیبان</button><button id="importBtn" type="button">بازیابی نسخه پشتیبان</button><input id="importFile" type="file" accept="application/json" class="hidden"></div><div class="actions"><button id="clearBtn" class="danger" type="button">حذف همه اطلاعات</button></div></div></section>
+<footer>SHIRANI · اطلاعات فقط در حافظه همین مرورگر ذخیره می‌شود.</footer>
+</main>
 <script>
-let transactions=JSON.parse(localStorage.getItem('shiranii')||'[]');
-
-function format(n){
-return new Intl.NumberFormat('fa-IR').format(n);
-}
-function save(){
-localStorage.setItem('shiranii',JSON.stringify(transactions));
-render();
-}
-function addTransaction(){
-let description=document.getElementById('description').value.trim();
-let amount=Number(document.getElementById('amount').value);
-let type=document.getElementById('type').value;
-if(!description||!Number.isFinite(amount)||amount<=0){
-alert('عنوان و مبلغ معتبر وارد کنید');
-return;
-}
-transactions.unshift({
-id:Date.now(),
-description,amount,type,
-date:new Date().toLocaleDateString('fa-IR')
-});
-document.getElementById('description').value='';
-document.getElementById('amount').value='';
-save();
-}
-function removeTransaction(id){
-if(confirm('این تراکنش حذف شود؟')){
-transactions=transactions.filter(t=>t.id!==id);
-save();
-}
-}
-function render(){
-let income=transactions.filter(t=>t.type==='income').reduce((s,t)=>s+t.amount,0);
-let expense=transactions.filter(t=>t.type==='expense').reduce((s,t)=>s+t.amount,0);
-let unit=document.getElementById('currency').value;
-document.getElementById('income').textContent=format(income)+' '+unit;
-document.getElementById('expense').textContent=format(expense)+' '+unit;
-document.getElementById('balance').textContent=format(income-expense)+' '+unit;
-document.getElementById('history').innerHTML='';
-transactions.forEach(t=>{
-let li=document.createElement('li');
-let info=document.createElement('span');
-info.textContent=t.description+' | '+t.date+' | '+format(t.amount)+' '+unit;
-let del=document.createElement('button');
-del.className='delete';
-del.textContent='حذف';
-del.onclick=()=>removeTransaction(t.id);
-li.append(info,del);
-document.getElementById('history').appendChild(li);
-});
-}
-render();
+const KEY='shirani-finance-v1';let data={currency:'toman',transactions:[],debts:[]};let deferredPrompt=null;
+const $=id=>document.getElementById(id);const today=()=>new Date().toISOString().slice(0,10);
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&Array.isArray(x.transactions)&&Array.isArray(x.debts))data={...data,...x}}catch(e){} $('currency').value=data.currency;$('txDate').value=today();render()}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function num(n){return new Intl.NumberFormat('fa-IR').format(Math.round(Number(n)||0))+' '+(data.currency==='toman'?'تومان':'ریال')}
+function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function txHtml(t){return `<div class="item"><div><b>${escapeHtml(t.title)}</b><small>${escapeHtml(t.date)}${t.note?' · '+escapeHtml(t.note):''}</small></div><div class="${t.type==='income'?'green':'red'}"><b>${t.type==='income'?'+':'−'}${num(t.amount)}</b><br><button data-del-tx="${t.id}" class="danger" style="padding:3px 8px;font-size:12px">حذف</button></div></div>`}
+function render(){const inc=data.transactions.filter(t=>t.type==='income').reduce((s,t)=>s+Number(t.amount),0),exp=data.transactions.filter(t=>t.type==='expense').reduce((s,t)=>s+Number(t.amount),0);$('balance').textContent=num(inc-exp);$('income').textContent=num(inc);$('expense').textContent=num(exp);$('count').textContent=new Intl.NumberFormat('fa-IR').format(data.transactions.length);const sorted=[...data.transactions].sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);$('recent').innerHTML=sorted.slice(0,6).map(txHtml).join('')||'<div class="empty">هنوز تراکنشی ثبت نشده است.</div>';$('allTx').innerHTML=sorted.map(txHtml).join('')||'<div class="empty">تراکنشی وجود ندارد.</div>';const month=today().slice(0,7),mi=data.transactions.filter(t=>t.type==='income'&&t.date.startsWith(month)).reduce((s,t)=>s+Number(t.amount),0),me=data.transactions.filter(t=>t.type==='expense'&&t.date.startsWith(month)).reduce((s,t)=>s+Number(t.amount),0);$('monthIncome').textContent=num(mi);$('monthExpense').textContent=num(me);$('monthSummary').textContent='مانده درآمد و هزینه ماه جاری: '+num(mi-me);$('debtList').innerHTML=data.debts.map(d=>`<div class="item"><div><b>${escapeHtml(d.person)}</b><small>${d.type==='owed'?'من بدهکارم':'طلب من'}${d.due?' · سررسید: '+escapeHtml(d.due):''}${d.note?' · '+escapeHtml(d.note):''}</small></div><div><b class="${d.type==='owed'?'red':'green'}">${num(d.amount)}</b><br><button class="danger" data-del-debt="${d.id}" style="padding:3px 8px;font-size:12px">حذف</button></div></div>`).join('')||'<div class="empty">موردی ثبت نشده است.</div>'}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('hidden',p.id!==b.dataset.tab))}));
+$('txForm').addEventListener('submit',e=>{e.preventDefault();data.transactions.push({id:Date.now(),type:$('txType').value,amount:Number($('txAmount').value),title:$('txTitle').value.trim(),date:$('txDate').value,note:$('txNote').value.trim()});save();e.target.reset();$('txDate').value=today();document.querySelector('[data-tab="home"]').click()});
+$('debtForm').addEventListener('submit',e=>{e.preventDefault();data.debts.push({id:Date.now(),type:$('debtType').value,amount:Number($('debtAmount').value),person:$('debtPerson').value.trim(),due:$('debtDue').value,note:$('debtNote').value.trim()});save();e.target.reset()});
+document.addEventListener('click',e=>{if(e.target.dataset.delTx){if(confirm('این تراکنش حذف شود؟')){data.transactions=data.transactions.filter(t=>t.id!==Number(e.target.dataset.delTx));save()}}if(e.target.dataset.delDebt){if(confirm('این مورد حذف شود؟')){data.debts=data.debts.filter(t=>t.id!==Number(e.target.dataset.delDebt));save()}}});
+$('currency').addEventListener('change',e=>{data.currency=e.target.value;save()});$('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='shirani-backup-'+today()+'.json';a.click();URL.revokeObjectURL(a.href)};$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const x=JSON.parse(await f.text());if(!Array.isArray(x.transactions)||!Array.isArray(x.debts))throw Error();if(confirm('اطلاعات فعلی با نسخه پشتیبان جایگزین شود؟')){data={currency:x.currency==='rial'?'rial':'toman',transactions:x.transactions,debts:x.debts};save();$('currency').value=data.currency;alert('بازیابی انجام شد.')}}catch(err){alert('فایل پشتیبان معتبر نیست.')}e.target.value=''};$('clearBtn').onclick=()=>{if(confirm('همه تراکنش‌ها و بدهی‌ها برای همیشه از این مرورگر حذف شوند؟')){data={currency:data.currency,transactions:[],debts:[]};save()}};
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;$('installBtn').classList.remove('hidden')});$('installBtn').onclick=async()=>{if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;$('installBtn').classList.add('hidden')}};
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));load();
 </script>
-</body>
-</html>
+</body></html>
