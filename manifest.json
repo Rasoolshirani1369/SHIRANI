@@ -1,13 +1,16 @@
 {
-  "name": "SHIRANI | مدیریت مالی",
+  "name": "SHIRANI | دفتر مالی هوشمند",
   "short_name": "SHIRANI",
-  "description": "مدیریت مالی شخصی به زبان فارسی",
+  "description": "دفتر حسابداری شخصی فارسی و راست‌چین",
   "lang": "fa",
   "dir": "rtl",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#10151d",
-  "theme_color": "#10151d",
-  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+  "orientation": "portrait",
+  "background_color": "#0d1420",
+  "theme_color": "#101827",
+  "icons": [
+    {"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
 }
