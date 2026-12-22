@@ -1,16 +1,1 @@
-{
-  "name": "SHIRANI | دفتر مالی هوشمند",
-  "short_name": "SHIRANI",
-  "description": "دفتر حسابداری شخصی فارسی و راست‌چین",
-  "lang": "fa",
-  "dir": "rtl",
-  "start_url": "./",
-  "scope": "./",
-  "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#0d1420",
-  "theme_color": "#101827",
-  "icons": [
-    {"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
-  ]
-}
+{"name":"SHIRANI حسابداری جامع","short_name":"SHIRANI","lang":"fa","dir":"rtl","start_url":"./index.html","scope":"./","display":"standalone","background_color":"#f3f6fa","theme_color":"#102b46","description":"نرم‌افزار حسابداری فارسی و آفلاین","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}
